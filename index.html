@@ -1,10 +1,52 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Home Page</title>
-    </head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jasmin's Crafting Archive | Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Jasmin's Crafting Archive</h1>
+    <nav>
+      <ul>
+        <li> <a href="index.html" class="active">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">About Me!</a></li>
+        <li><button id="themeToggleButton"> Dark Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <section class="head-mini">
+      <h2>Welcome to my archive!</h2>
+      <p>This website is to be used for my own personal record on my projects' progress.</p>
+    </section>
 
-    <body>
-        <h1>Hello World!</h1>
-    </body>
+    <section class="highlight-test">
+      <h3>Links</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4> Active Projects</h4>
+          <p>Current projects of mine, updated weekly.</p>
+          <a href="projects.html" class="button">View Projects</a>
+        </div>
+           <div class="card">
+          <h4> About Me</h4>
+          <p>A list of my socials to contact me, and a blurb about myself.</p>
+          <a href="resume.html" class="button">View About Me</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p> 2026 Jasmin Gibson. CC120 F26</p>
+  </footer>
+<script src="darkmode.js"></script>
+
+</body>
 </html>
