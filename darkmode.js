@@ -220,7 +220,7 @@ const craftPhotoBox = document.getElementById("craftPhotoBox");
 if (showPhotoBtn && craftPhotoBox) {
   showPhotoBtn.addEventListener("click", function () {
     const isHidden = craftPhotoBox.classList.toggle("d-none");
-    showPhotoBtn.textContent = isHidden ? "Show Crafting Photo" : "Hide Crafting Photo";
+    showPhotoBtn.textContent = isHidden ? "Show the beast" : "Hide it please oh god";
     showPhotoBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
   });
 }
