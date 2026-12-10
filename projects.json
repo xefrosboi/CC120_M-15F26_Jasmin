@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Corner 2 Corner Blanket",
+    "craft": "Crochet",
+    "yarn": "ILTY Teal, Brown, Gold, Orange",
+    "completed": 100,
+    "total": 100,
+    "unit": "percent",
+    "statusText": "Complete!",
+    "notes": "Cat blanket for Dollie."
+  },
+  {
+    "id": 2,
+    "title": "Ripple Blanket",
+    "craft": "Crochet",
+    "yarn": "Red Heart Red, Black, Heather, White",
+    "completed": 10,
+    "total": 66,
+    "unit": "rows",
+    "statusText": "In progress (10 rows / 66 rows completed)",
+    "notes": "Focus for Christmas after con and semester. Pattern saved in pattern page."
+  },
+  {
+    "id": 3,
+    "title": "Project: Hail Mary Fox Cardigan",
+    "craft": "Knit",
+    "yarn": "Baby Bee Bulky in Vanilla Bean, Pumpkin, Grey, Black, White, Red",
+    "completed": 1,
+    "total": 5,
+    "unit": "panels",
+    "statusText": "In progress (1 panel / 5 panels)",
+    "notes": "Working on to learn knitting."
+  }
+]

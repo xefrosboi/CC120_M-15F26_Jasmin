@@ -4,66 +4,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jasmin's Crafting Archive | Projects</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <h1>Jasmin's Crafting Archive</h1>
-    <nav>
+    <nav aria-label="Main Navigation">
       <ul>
-        <li> <a href="index.html">Home</a></li>
-        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
         <li><a href="resume.html">About Me!</a></li>
-         <li><button id="themeToggleButton"> Dark Mode</button></li>
+        <li><a href="patterns.html">Patterns</a></li>
+        <li><button type="button" id="themeToggleButton" aria-pressed="false">Dark Mode</button></li>
       </ul>
     </nav>
   </header>
-  
+
   <main>
-    <h2> Progress: Knitting and Crochet</h2>
-    
-    <div class="project-list">
-      <article class="project-card">
-        <h3> Corner 2 Corner Blanket</h3>
-        <p><strong>Craft:</strong> Crochet</p>
-        <p><strong>Yarn:</strong> ILTY Teal, Brown, Gold, Orange</p>
-        <p><strong>Status:</strong> Complete!</p>
-        <div class="prog-bar-cont">
-          <div class="progress-bar complete" style="width: 100%"> 100%</div>
-        </div>
-        <p><strong>Notes:</strong> Cat blanket for Dollie.</p>
-      </article>
+    <h2>Progress: Knitting and Crochet</h2>
 
-      <article class="project-card">
-        <h3>Ripple Blanket</h3>
-        <p><strong>Craft:</strong> Crochet</p>
-        <p><strong>Yarn:</strong> Red Heart Red, Black, Heather, White</p>
-        <p><strong>Status:</strong> In progress (10 rows/ 66 rows completed) </p>
-        <div class="prog-bar-cont">
-          <div class="progress-bar" style="width: 15%"> 15%</div>
+    <!-- Unique Layout 2: 4-Column Filter & Add Form Sidebar + 8-Column Dynamic Feed -->
+    <div class="row g-4">
+      <aside class="col-lg-4">
+        <div class="sidebar-panel mb-4">
+          <h3>Filter by Craft</h3>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter projects by craft type">
+            <button type="button" class="btn-craft active-filter" data-filter="all">All</button>
+            <button type="button" class="btn-craft" data-filter="Crochet">Crochet</button>
+            <button type="button" class="btn-craft" data-filter="Knit">Knit</button>
+          </div>
+          <p id="ajaxStatus" class="small mt-3 mb-0 fst-italic" aria-live="polite"></p>
         </div>
-        <p><strong>Notes:</strong> Currently shelved, Comic-Con project is higher priority. Focus for christmas after con.</p>
-      </article>
 
-      
-      <article class="project-card">
-        <h3><i>Project: Hail Mary</i> Fox Cardigan</h3>
-        <p><strong>Craft:</strong> Knit</p>
-        <p><strong>Yarn:</strong> Baby Bee Bulky in Vanilla Bean, Pumpkin, Grey, Black, White, Red</p>
-        <p><strong>Status:</strong> In progress (1 panel/ 5 panels) </p>
-        <div class="prog-bar-cont">
-          <div class="progress-bar" style="width: 16%"> 16%</div>
+        <div class="sidebar-panel">
+          <h3>Log New Project</h3>
+          <form id="newProjectForm" novalidate>
+            <div class="mb-2">
+              <label for="projTitle" class="form-label fw-bold">Project Name</label>
+              <input type="text" id="projTitle" class="form-control" placeholder="e.g., Striped Scarf" required>
+            </div>
+            <div class="mb-2">
+              <label for="projCraft" class="form-label fw-bold">Craft</label>
+              <select id="projCraft" class="form-select">
+                <option value="Crochet">Crochet</option>
+                <option value="Knit">Knit</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label for="projYarn" class="form-label fw-bold">Yarn</label>
+              <input type="text" id="projYarn" class="form-control" placeholder="e.g., ILTY Super Soft - Cream" required>
+            </div>
+            <div class="mb-2">
+              <label for="projProgress" class="form-label fw-bold">Progress (completed/total)</label>
+              <input type="text" id="projProgress" class="form-control" placeholder="e.g., 10/20" required>
+            </div>
+            <div class="mb-2">
+              <label for="projNotes" class="form-label fw-bold">Notes</label>
+              <input type="text" id="projNotes" class="form-control" placeholder="Optional notes">
+            </div>
+            <button type="submit" class="btn-craft w-100">Add to Archive</button>
+            <div id="formMessage" role="alert" aria-live="polite"></div>
+          </form>
         </div>
-        <p><strong>Notes:</strong> Highest priority! 60 days until Comic-Con! Rebought yarn.</p>
-      </article>
-    
+      </aside>
 
+      <section class="col-lg-8" aria-label="Project List">
+        <div id="projectListContainer">
+          <!-- Populated dynamically via AJAX (projects.json) and DOM manipulation -->
+        </div>
+      </section>
     </div>
   </main>
 
   <footer>
-    <p> 2026 Jasmin Gibson. CC120 F26</p>
+    <p>2026 Jasmin Gibson. CC120 F26</p>
   </footer>
-<script src="darkmode.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="darkmode.js"></script>
 </body>
 </html>
