@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jasmin's Crafting Archive | Patterns & Videos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Jasmin's Crafting Archive</h1>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="patterns.html" class="active" aria-current="page">Patterns</a></li>
+        <li><a href="resume.html">About Me!</a></li>
+        <li><button type="button" id="themeToggleButton" aria-pressed="false">Dark Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Patterns and Video Tutorials</h2>
+
+    <!-- Filter & Add Pattern Bar -->
+    <section class="sidebar-panel mb-4" aria-label="Pattern Controls">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <h3 class="h5 mb-2">Filter Resources</h3>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter patterns by craft">
+            <button type="button" class="btn-craft active-filter" data-pattern-filter="all">All</button>
+            <button type="button" class="btn-craft" data-pattern-filter="Crochet">Crochet</button>
+            <button type="button" class="btn-craft" data-pattern-filter="Knit">Knit</button>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <form id="addPatternForm" class="row g-2" novalidate>
+            <div class="col-sm-4">
+              <label for="patTitle" class="form-label fw-bold small mb-1">Pattern / Video Title</label>
+              <input type="text" id="patTitle" class="form-control form-control-sm" placeholder="e.g., Magic Ring Tutorial" required>
+            </div>
+            <div class="col-sm-3">
+              <label for="patCraft" class="form-label fw-bold small mb-1">Craft</label>
+              <select id="patCraft" class="form-select form-select-sm">
+                <option value="Crochet">Crochet</option>
+                <option value="Knit">Knit</option>
+              </select>
+            </div>
+            <div class="col-sm-5">
+              <label for="patUrl" class="form-label fw-bold small mb-1">Video or Pattern URL</label>
+              <div class="input-group input-group-sm">
+                <input type="url" id="patUrl" class="form-control" placeholder="https://youtube.com/..." required>
+                <button type="submit" class="btn-craft mt-0">Add</button>
+              </div>
+            </div>
+            <div class="col-12">
+              <div id="patternFormMsg" role="alert" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unique Layout 4: 3-Column Pattern & Video Resource Grid -->
+    <section aria-label="Saved Patterns and Video Links">
+      <div id="patternGrid" class="row g-4">
+        <div class="col-md-6 col-lg-4 pattern-item" data-craft="Crochet">
+          <article class="card h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h3 class="h5 mb-0">Corner-to-Corner (C2C) Basics</h3>
+              <span class="badge bg-dark">Crochet</span>
+            </div>
+            <p class="small mb-2"><strong>Used For:</strong> Dollie's C2C Cat Blanket</p>
+            <p class="flex-grow-1">Step-by-step video guide covering diagonal box stitch increases, color changes, and clean decreases.</p>
+            <a href="https://youtu.be/EJNTTRdHX9w?si=9H9ql7AjlAokKM4P" target="_blank" rel="noopener noreferrer" class="button mt-auto">Watch Video Guide</a>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 pattern-item" data-craft="Crochet">
+          <article class="card h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h3 class="h5 mb-0">Classic Ripple / Chevron Wave</h3>
+              <span class="badge bg-dark">Crochet</span>
+            </div>
+            <p class="small mb-2"><strong>Used For:</strong> Ripple Blanket (66-row repeat)</p>
+            <p class="flex-grow-1">Reference video for keeping peak increases and valley decreases aligned so edges stay straight.</p>
+            <a href="https://create.studio/how-to/melaniekham.com/crochet-ripple-blanket-pattern-and-video-tutorial-2?cs_review_policy={%22mode%22:%22reviews%22,%22requiredAtOrBelow%22:5}&cs_pl=ingredients&cs_site=https://melaniekham.com" target="_blank" rel="noopener noreferrer" class="button mt-auto">Watch Video Guide</a>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 pattern-item" data-craft="Knit">
+          <article class="card h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h3 class="h5 mb-0">Knitting Color switching guide</h3>
+              <span class="badge bg-dark">Knit</span>
+            </div>
+            <p class="small mb-2"><strong>Used For:</strong> <i>Project: Hail Mary</i> Fox Cardigan</p>
+            <p class="flex-grow-1">Tutorials for knitting flat panels, twisting yarns cleanly on color changes, and mattress-stitch seaming.</p>
+            <a href="https://youtu.be/HiXkWfEiWBg?si=uIqsRjcHTcwvlo-w" target="_blank" rel="noopener noreferrer" class="button mt-auto">Watch Video Guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>2026 Jasmin Gibson. CC120 F26</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="darkmode.js"></script>
+</body>
+</html>
