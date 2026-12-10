@@ -110,42 +110,45 @@ document.addEventListener("DOMContentLoaded", function () {
     setupPatternPage();
   }
 
-  // 5. About Me Page: Show Image on Click & RegEx Contact Form
-  const showPhotoBtn = document.getElementById("showPhotoBtn");
-  const craftPhotoBox = document.getElementById("craftPhotoBox");
-  if (showPhotoBtn && craftPhotoBox) {
-    showPhotoBtn.addEventListener("click", function () {
-      const isHidden = craftPhotoBox.classList.toggle("d-none");
-      showPhotoBtn.textContent = isHidden ? "Show Crafting Photo" : "Hide Crafting Photo";
-      showPhotoBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
-    });
-  }
-
   const contactForm = document.getElementById("contactForm");
+  const senderName = document.getElementById("senderName");
+  const senderEmail = document.getElementById("senderEmail");
+  const senderMsg = document.getElementById("senderMsg");
+  const contactFeedback = document.getElementById("contactFeedback");
+
   if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const nameInput = document.getElementById("senderName").value.trim();
-      const emailInput = document.getElementById("senderEmail").value.trim();
-      const feedback = document.getElementById("contactFeedback");
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-      const nameRegex = /^[A-Za-z\s'-]{2,40}$/;
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var nameVal = senderName.value.trim();
+      var emailVal = senderEmail.value.trim();
+      var msgVal = senderMsg.value.trim();
 
-      if (!nameRegex.test(nameInput)) {
-        feedback.className = "alert alert-danger mt-3";
-        feedback.textContent = "Please enter a valid name (letters and spaces only, at least 2 characters).";
+      // Simple regular expressions
+      var namePattern = /^[A-Za-z -]{2,}$/;
+      var emailPattern = /^[^@]+@[^@]+\.[a-z]{2,}$/i;
+
+      if (!namePattern.test(nameVal)) {
+        contactFeedback.style.color = "red";
+        contactFeedback.textContent = "Please enter a valid name (at least 2 letters).";
         return;
       }
 
-      if (!emailRegex.test(emailInput)) {
-        feedback.className = "alert alert-danger mt-3";
-        feedback.textContent = "Please enter a valid email address (e.g., crafter@example.com).";
+      if (!emailPattern.test(emailVal)) {
+        contactFeedback.style.color = "red";
+        contactFeedback.textContent = "Please enter a valid email address.";
         return;
       }
 
-      feedback.className = "alert alert-success mt-3";
-      feedback.textContent = `Thanks, ${nameInput}! Your message has been validated and logged.`;
+      if (msgVal === "") {
+        contactFeedback.style.color = "red";
+        contactFeedback.textContent = "Please write a message before sending.";
+        return;
+      }
+
+      // If all checks pass:
+      contactFeedback.style.color = "green";
+      contactFeedback.textContent = "Thanks, " + nameVal + "! Your crafting note has been sent.";
       contactForm.reset();
     });
   }
