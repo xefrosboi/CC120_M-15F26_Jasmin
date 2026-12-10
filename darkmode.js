@@ -215,6 +215,16 @@ function setupPatternPage() {
   }
 }
 
+const showPhotoBtn = document.getElementById("showPhotoBtn");
+const craftPhotoBox = document.getElementById("craftPhotoBox");
+if (showPhotoBtn && craftPhotoBox) {
+  showPhotoBtn.addEventListener("click", function () {
+    const isHidden = craftPhotoBox.classList.toggle("d-none");
+    showPhotoBtn.textContent = isHidden ? "Show Crafting Photo" : "Hide Crafting Photo";
+    showPhotoBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+  });
+}
+
 // AJAX fetch from projects.json
 async function loadProjects() {
   const statusEl = document.getElementById("ajaxStatus");
